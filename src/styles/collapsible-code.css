@@ -1,13 +1,9 @@
-.collapsible-code-block {
-}
+@import "./sr-only.css";
 
-.collapsible-code-checkbox {
-}
-
+.content pre[class*="language-"],
 .collapsible-code {
-  max-height: 300px;
-  height: 300px;
-  overflow: hidden;
+  max-width: 540px;
+  margin-inline: auto;
 }
 
 .collapsible-code pre[class*="language-"] {
@@ -16,40 +12,38 @@
   border-bottom-right-radius: 0;
 }
 
-.collapsible-code-checkbox:checked ~ .collapsible-code {
-  height: auto;
-  max-height: initial;
-  overflow: initial;
+.collapsible-code input:not(:checked) + pre {
+  max-height: 300px;
+  overflow-y: hidden;
 }
 
-.collapsible-code-toggle {
-  margin: auto;
-  max-width: 540px;
+.collapsible-code label {
   display: block;
-  background: hsl(0, 0%, 33%);
+  background: hsl(0 0% 33%);
   text-align: center;
   margin-bottom: 0.5em;
-  border-bottom-left-radius: 0.5em;
-  border-bottom-right-radius: 0.5em;
+  border-radius: 0 0 0.5em 0.5em;
   color: white;
   padding: 4px 0 6px;
+  cursor: pointer;
 }
 
-.collapsible-code-toggle-show {
+.collapsible-code input:focus-visible ~ label {
+  outline: 3px solid var(--linkHoverColor);
+  outline-offset: 2px;
 }
 
-.collapsible-code-toggle-hide {
+.collapsible-code input:checked ~ label .more,
+.collapsible-code input:not(:checked) ~ label .less {
   display: none;
 }
 
-.collapsible-code-checkbox:checked
-  ~ .collapsible-code-toggle
-  .collapsible-code-toggle-show {
-  display: none;
-}
+@media print {
+  .collapsible-code input:not(:checked) + pre {
+    max-height: none;
+  }
 
-.collapsible-code-checkbox:checked
-  ~ .collapsible-code-toggle
-  .collapsible-code-toggle-hide {
-  display: block;
+  .collapsible-code label {
+    display: none;
+  }
 }

@@ -1,99 +1,49 @@
-<!-- AUTO-GENERATED-CONTENT:START (STARTER) -->
-<p align="center">
-  <a href="https://www.gatsbyjs.org">
-    <img alt="Gatsby" src="https://www.gatsbyjs.org/monogram.svg" width="60" />
-  </a>
-</p>
-<h1 align="center">
-  Gatsby's default starter
-</h1>
+# Chris Griffing’s blog
 
-Kick off your project with this default boilerplate. This starter ships with the main Gatsby configuration files you might need to get up and running blazing fast with the blazing fast app generator for React.
+[Chris Griffing’s site](https://chrisgriffing.com) is built with Astro and served as static HTML. Use Node.js 24 and Yarn Classic 1.22.22. The examples use Corepack to run the version pinned in `package.json`.
 
-_Have another more specific idea? You may want to check out our vibrant collection of [official and community-created starters](https://www.gatsbyjs.org/docs/gatsby-starters/)._
+## Develop locally
 
-## 🚀 Quick start
+```sh
+corepack yarn install --frozen-lockfile
+corepack yarn dev
+```
 
-1.  **Create a Gatsby site.**
+Open the URL printed by Astro, normally [localhost:4321](http://localhost:4321).
 
-    Use the Gatsby CLI to create a new site, specifying the default starter.
+| Command | Purpose |
+| --- | --- |
+| `corepack yarn run check` | Check Astro files, TypeScript and collection schemas |
+| `corepack yarn build` | Generate the static site in `dist/` |
+| `corepack yarn preview` | Serve the last production build locally |
+| `corepack yarn test` | Rebuild and run the Node tests against the generated site |
+| `corepack yarn format` | Format site code and tests without rewriting published Markdown |
 
-    ```shell
-    # create a new Gatsby site using the default starter
-    gatsby new my-default-starter https://github.com/gatsbyjs/gatsby-starter-default
-    ```
+## Publish content
 
-1.  **Start developing.**
+Add a Markdown file under `src/blog/<year>/` or `src/projects/`. The frontmatter `slug` sets the URL under `/blog/` or `/projects/` independently of the filename. Keep it unique within the collection. Files ending in `.md.bak` are excluded.
 
-    Navigate into your new site’s directory and start it up.
+```yaml
+---
+title: "A new post"
+date: "2026-01-01"
+slug: "a-new-post"
+coverImage: "../images/example.jpg"
+description: "An optional summary for search results and social previews."
+---
+```
 
-    ```shell
-    cd my-default-starter/
-    gatsby develop
-    ```
+- Use an ISO date in quotes. The homepage shows the five newest posts, followed by ten more in the sidebar. Project pages are available by direct link.
+- Use paths relative to the Markdown file for covers and inline images. Project covers typically use `./images/`.
+- Use fenced code blocks with a language for Prism highlighting. Examples longer than 30 lines get a keyboard-accessible toggle. An inline code span such as `youtube: -L37U81MunM` becomes a responsive YouTube embed.
+- Collection schemas live in `src/content.config.ts`. The Markdown transforms live in `src/lib/markdown.mjs`.
 
-1.  **Open the source code and start editing!**
+## Update the streaming page
 
-    Your site is now running at `http://localhost:8000`!
+Replace `src/stream-metrics/monthly.csv` with a Twitch export and rebuild. The page adds up **Live Views**, takes the mean of **Average Viewers** and divides the mean of **Unique Viewers** by 30. The metrics are present in the HTML before the browser animates them. The yearly export is retained for reference.
 
-    _Note: You'll also see a second link: _`http://localhost:8000/___graphql`_. This is a tool you can use to experiment with querying your data. Learn more about using this tool in the [Gatsby tutorial](https://www.gatsbyjs.org/tutorial/part-five/#introducing-graphiql)._
+## Deploy
 
-    Open the `my-default-starter` directory in your code editor of choice and edit `src/pages/index.js`. Save your changes and the browser will update in real time!
+Vercel uses the Astro preset, runs `yarn build` and serves `dist/`. Files in `static/` are copied to the site root. The favicon and manifest icons are generated from `src/images/logo.png`. Production pages include Plausible analytics for `chrisgriffing.com`.
 
-## 🧐 What's inside?
-
-A quick look at the top-level files and directories you'll see in a Gatsby project.
-
-    .
-    ├── node_modules
-    ├── src
-    ├── .gitignore
-    ├── .prettierrc
-    ├── gatsby-browser.js
-    ├── gatsby-config.js
-    ├── gatsby-node.js
-    ├── gatsby-ssr.js
-    ├── LICENSE
-    ├── package-lock.json
-    ├── package.json
-    └── README.md
-
-1.  **`/node_modules`**: This directory contains all of the modules of code that your project depends on (npm packages) are automatically installed.
-
-2.  **`/src`**: This directory will contain all of the code related to what you will see on the front-end of your site (what you see in the browser) such as your site header or a page template. `src` is a convention for “source code”.
-
-3.  **`.gitignore`**: This file tells git which files it should not track / not maintain a version history for.
-
-4.  **`.prettierrc`**: This is a configuration file for [Prettier](https://prettier.io/). Prettier is a tool to help keep the formatting of your code consistent.
-
-5.  **`gatsby-browser.js`**: This file is where Gatsby expects to find any usage of the [Gatsby browser APIs](https://www.gatsbyjs.org/docs/browser-apis/) (if any). These allow customization/extension of default Gatsby settings affecting the browser.
-
-6.  **`gatsby-config.js`**: This is the main configuration file for a Gatsby site. This is where you can specify information about your site (metadata) like the site title and description, which Gatsby plugins you’d like to include, etc. (Check out the [config docs](https://www.gatsbyjs.org/docs/gatsby-config/) for more detail).
-
-7.  **`gatsby-node.js`**: This file is where Gatsby expects to find any usage of the [Gatsby Node APIs](https://www.gatsbyjs.org/docs/node-apis/) (if any). These allow customization/extension of default Gatsby settings affecting pieces of the site build process.
-
-8.  **`gatsby-ssr.js`**: This file is where Gatsby expects to find any usage of the [Gatsby server-side rendering APIs](https://www.gatsbyjs.org/docs/ssr-apis/) (if any). These allow customization of default Gatsby settings affecting server-side rendering.
-
-9.  **`LICENSE`**: This Gatsby starter is licensed under the 0BSD license. This means that you can see this file as a placeholder and replace it with your own license.
-
-10. **`package-lock.json`** (See `package.json` below, first). This is an automatically generated file based on the exact versions of your npm dependencies that were installed for your project. **(You won’t change this file directly).**
-
-11. **`package.json`**: A manifest file for Node.js projects, which includes things like metadata (the project’s name, author, etc). This manifest is how npm knows which packages to install for your project.
-
-12. **`README.md`**: A text file containing useful reference information about your project.
-
-## 🎓 Learning Gatsby
-
-Looking for more guidance? Full documentation for Gatsby lives [on the website](https://www.gatsbyjs.org/). Here are some places to start:
-
-- **For most developers, we recommend starting with our [in-depth tutorial for creating a site with Gatsby](https://www.gatsbyjs.org/tutorial/).** It starts with zero assumptions about your level of ability and walks through every step of the process.
-
-- **To dive straight into code samples, head [to our documentation](https://www.gatsbyjs.org/docs/).** In particular, check out the _Guides_, _API Reference_, and _Advanced Tutorials_ sections in the sidebar.
-
-## 💫 Deploy
-
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/gatsbyjs/gatsby-starter-default)
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/import/project?template=https://github.com/gatsbyjs/gatsby-starter-default)
-
-<!-- AUTO-GENERATED-CONTENT:END -->
+Keep permanent legacy redirects in `vercel.json`. Astro preview serves the static files locally. The tests check each configured destination against the build, and Vercel applies the HTTP redirects when deployed.

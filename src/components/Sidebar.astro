@@ -1,0 +1,95 @@
+---
+import { Image } from "astro:assets"
+import type { CollectionEntry } from "astro:content"
+import portrait from "../images/self-portrait.png"
+import { getPosts } from "../lib/posts"
+
+interface Props {
+  posts?: CollectionEntry<"blog">[]
+  showStreaming?: boolean
+}
+
+const { posts = (await getPosts()).slice(0, 10), showStreaming = true } =
+  Astro.props
+---
+
+<aside>
+  <Image
+    src={portrait}
+    alt="Chris Griffing"
+    width={400}
+    height={400}
+    widths={[200, 320, 400, 560]}
+    sizes="(min-width: 1200px) 310px, (min-width: 800px) 24vw, (min-width: 600px) 504px, calc(100vw - 96px)"
+    loading="eager"
+  />
+  {showStreaming && (
+    <>
+      <a class="streaming" href="/streaming/">
+        <h4>Streaming</h4> see more
+      </a>
+      <p>
+        I live-code on Twitch. We are always looking for sponsors and partnered
+        content. Check it out.
+      </p>
+    </>
+  )}
+  <nav aria-label="Other Blog Posts">
+    <h4>Other Blog Posts</h4>
+    <ul>
+      {posts.map(({ data }) => (
+        <li>
+          <a href={`/blog/${data.slug}`}>{data.title}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</aside>
+
+<style>
+  aside {
+    position: relative;
+    padding: 0 32px;
+    background: rgb(238 238 238 / 80%);
+    overflow-wrap: anywhere;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 50%;
+    box-shadow: 0 5px 5px rgb(0 0 0 / 30%);
+  }
+
+  .streaming {
+    display: block;
+    margin-top: 16px;
+  }
+
+  .streaming h4 {
+    display: inline;
+    padding-right: 16px;
+  }
+
+  ul {
+    padding: 0;
+    color: var(--linkHoverColor);
+  }
+
+  li {
+    margin-bottom: 16px;
+  }
+
+  li a {
+    display: block;
+    font-size: 0.83em;
+    font-weight: bold;
+    color: var(--headingColor);
+  }
+
+  li a:hover,
+  .streaming:hover h4 {
+    color: var(--linkHoverColor);
+  }
+</style>

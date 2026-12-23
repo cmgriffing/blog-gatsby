@@ -1,0 +1,130 @@
+---
+import { icons } from "../config/icons"
+import "../styles/global.css"
+
+interface Props {
+  title: string
+  description?: string
+  image?: string
+}
+
+const {
+  title,
+  description = "I like to make things and every once in a while I remember to blog about it. The topics are varied but often useful. Hopefully, you find something you are interested in.",
+  image,
+} = Astro.props
+const canonical = new URL(Astro.url.pathname.replace(/\/$/, ""), Astro.site)
+const socialImage = image && new URL(image, Astro.site)
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | Chris Griffing</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={image ? "article" : "website"} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@cmgriffing" />
+    {socialImage && (
+      <>
+        <meta property="og:image" content={socialImage} />
+        <meta name="twitter:image" content={socialImage} />
+      </>
+    )}
+    <meta name="theme-color" content="#663399" />
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    {icons.map(({ sizes, src }) => (
+      <link rel="apple-touch-icon" sizes={sizes} href={src} />
+    ))}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css?family=Pacifico"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,400;0,700;1,400&display=swap"
+    />
+    <slot name="head" />
+    {import.meta.env.PROD && (
+      <script
+        is:inline
+        defer
+        data-domain="chrisgriffing.com"
+        src="https://plausible.io/js/plausible.js"
+      ></script>
+    )}
+  </head>
+  <body>
+    <header class="container">
+      <h1>
+        <a href="/">Chris Griffing</a>
+      </h1>
+      <div class="blurb">
+        A Collection of Random Ramblings and Eclectic Interests
+      </div>
+    </header>
+    <div class:list={["container", { columns: Astro.slots.has("sidebar") }]}>
+      <main>
+        <slot />
+      </main>
+      <slot name="sidebar" />
+    </div>
+    <footer>© {new Date().getFullYear()} Chris Griffing</footer>
+  </body>
+</html>
+
+<style>
+  header h1 {
+    margin: 0 0 -23px;
+    font-size: 2.5em;
+    font-weight: 100;
+    white-space: nowrap;
+  }
+
+  .blurb {
+    margin-bottom: 30px;
+    padding: 18px 24px 20px;
+    border-top: 5px solid #444;
+    border-bottom: 1px solid var(--borderColor);
+    color: var(--headingColor);
+    text-align: center;
+    font-size: 1.846153em;
+    line-height: 1.5;
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: 100%;
+  }
+
+  @media (min-width: 800px) {
+    header h1 {
+      font-size: 4em;
+      margin-bottom: -30px;
+    }
+
+    .columns {
+      grid-template-columns: 68% 32%;
+    }
+  }
+
+  main {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  footer {
+    margin-top: 42px;
+    padding: 16px;
+    text-align: center;
+  }
+</style>
