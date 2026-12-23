@@ -1,0 +1,191 @@
+---
+import Layout from "../layouts/Layout.astro"
+import Sidebar from "../components/Sidebar.astro"
+import { streamingMetrics } from "../lib/streaming"
+import csv from "../stream-metrics/monthly.csv?raw"
+
+const { monthlyViews, averageViewers, dailyUnique } = streamingMetrics(csv)
+const metrics = [
+  { title: "Monthly View Total", value: monthlyViews, duration: 2000 },
+  { title: "Average Viewers", value: averageViewers, duration: 3000 },
+  { title: "Daily Unique Viewers", value: dailyUnique, duration: 4000 },
+]
+---
+
+<Layout title="Streaming">
+  <h1>Streaming & Media</h1>
+  <p>
+    We have a blast working on various side projects. Frontend, backend, and
+    everything in between. The stream is focused on taking ideas and launching
+    them. The whole process is on display and we all learn something from it. We
+    are always looking for something new and cool to check out and demonstrate.
+  </p>
+
+  <h2>
+    <a
+      href="https://www.twitch.tv/cmgriffing"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      twitch.tv/cmgriffing
+    </a>
+  </h2>
+  <div class="metrics">
+    {metrics.map(({ title, value, duration }) => (
+      <div>
+        <h3>{title}</h3>
+        <span data-duration={duration}>{value}</span>
+      </div>
+    ))}
+  </div>
+
+  <h3>Previous Partnerships</h3>
+  <ul>
+    <li>
+      <h4>Microsoft</h4>
+      <h5>Using Azure Computer Vision to detect emotions in a video</h5>
+      <p>
+        This was a fun collaboration. We used Azure Cognitive Services and their
+        Face API to determine emotions. We didn't quite get as far as using a
+        live video feed, but the implementation using mock photos and updating
+        them on an interval was a great success. Kudos to the video editor. It
+        encapsulates the fun we had in just the right way.
+      </p>
+      <h5>Relevant Link(s)</h5>
+      <ul>
+        <li>
+          Youtube recap:
+          <a
+            href="https://www.youtube.com/watch?v=BrIGjodrkvw"
+            target="_blank"
+            rel="noreferrer noopener"
+          >
+            https://www.youtube.com/watch?v=BrIGjodrkvw
+          </a>
+        </li>
+      </ul>
+    </li>
+    <li>
+      <h4>Server.pro</h4>
+      <h5>Hosting Polliday</h5>
+      <p>
+        We wanted a tool like strawpoll.me but with enough of the features I
+        needed on top. Editing questions, Multi-selection, etc. We used Meteor
+        and tried Galaxy, the hosted meteor solution. That didn't live up to the
+        task so Server.pro graciously sponsored the hosting. Performance is
+        great. and spinning up docker inside the environment proved easy enough.
+      </p>
+      <h5>Relevant Link(s)</h5>
+      <ul>
+        <li>
+          Server.pro
+          <a
+            href="https://server.pro"
+            target="_blank"
+            rel="noreferrer noopener"
+          >
+            https://server.pro
+          </a>
+        </li>
+        <li>
+          Polliday
+          <a
+            href="https://polliday.com"
+            target="_blank"
+            rel="noreferrer noopener"
+          >
+            https://polliday.com
+          </a>
+        </li>
+      </ul>
+    </li>
+  </ul>
+
+  <section>
+    <h3>Interested?</h3>
+    <p>
+      Would you like to partner up and let me promote your product or service?
+      Get in touch with me at
+      <a href="mailto:contact@chrisgriffing.com">contact@chrisgriffing.com</a>
+    </p>
+  </section>
+  <Sidebar slot="sidebar" showStreaming={false} />
+</Layout>
+
+<script>
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
+  if (!reducedMotion.matches) {
+    const start = performance.now()
+    for (const counter of document.querySelectorAll<HTMLElement>(
+      "[data-duration]",
+    )) {
+      const target = counter.innerText
+      const decimals = target.split(".")[1]?.length ?? 0
+      const duration = Number(counter.dataset.duration)
+      function count(now: number) {
+        const progress = Math.max(0, now - start) / duration
+        if (progress >= 1 || reducedMotion.matches) {
+          counter.innerText = target
+          return
+        }
+        const eased = 1 - (1 - progress) ** 3
+        counter.innerText = (Number(target) * eased).toFixed(decimals)
+        requestAnimationFrame(count)
+      }
+      requestAnimationFrame(count)
+    }
+  }
+</script>
+
+<style>
+  p {
+    margin-left: 24px;
+  }
+
+  h2 {
+    text-align: center;
+    margin-bottom: 0;
+  }
+
+  h2 a {
+    color: var(--linkHoverColor);
+  }
+
+  li a,
+  section a {
+    margin-left: 8px;
+  }
+
+  section {
+    margin-top: 32px;
+  }
+
+  .metrics {
+    display: flex;
+    flex-direction: column;
+  }
+
+  @media (min-width: 600px) {
+    .metrics {
+      flex-direction: row;
+    }
+  }
+
+  .metrics div {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    border: thin solid var(--accentColor);
+    margin: 8px;
+    padding: 8px;
+  }
+
+  .metrics span {
+    font-size: 42px;
+    font-weight: bold;
+    color: var(--linkHoverColor);
+    font-variant-numeric: tabular-nums;
+  }
+</style>

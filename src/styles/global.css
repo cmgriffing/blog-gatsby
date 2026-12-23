@@ -1,0 +1,92 @@
+:root {
+  --accentColor: #aaa;
+  --textColor: #555;
+  --borderColor: #e5e5e5;
+  --backgroundColor: #eee;
+  --linkHoverColor: #dd5424;
+  --headingColor: #333;
+  --container-width: 100vw;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--backgroundColor);
+  margin: 0;
+  overflow-x: clip;
+  font-family: Bitter, serif;
+}
+
+h1 {
+  font-family: Pacifico, serif;
+}
+
+:is(h1, h2, h3, h4, h5, h6),
+:is(h1, h2, h3, h4, h5, h6) a {
+  color: var(--headingColor);
+}
+
+a {
+  color: var(--linkHoverColor);
+  text-decoration: none;
+}
+
+a:hover {
+  color: #000;
+}
+
+:is(h1, h2, h3, h4, h5, h6) a:hover {
+  color: var(--linkHoverColor);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a,
+  a :is(h3, h4) {
+    transition:
+      color 0.3s,
+      background-color 0.3s;
+  }
+}
+
+::selection {
+  background: #000;
+  color: #fff;
+  text-shadow: none;
+}
+
+.container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+@media (min-width: 600px) {
+  :root {
+    --container-width: 600px;
+  }
+}
+
+@media (min-width: 800px) {
+  :root {
+    --container-width: 800px;
+  }
+}
+
+@media (min-width: 1000px) {
+  :root {
+    --container-width: 1000px;
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --container-width: 1200px;
+  }
+}
+
+p {
+  max-width: 540px;
+  margin-inline: auto;
+}

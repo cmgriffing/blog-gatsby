@@ -1,0 +1,64 @@
+---
+import { load } from "cheerio"
+
+// Astro resolves image URLs after the Markdown plugins run. Link the final
+// assets here, preserving existing links in both Markdown and raw HTML.
+const body = await Astro.slots.render("default")
+const $ = load(body, {}, false)
+$("img[data-full-size]").each((_, element) => {
+  const image = $(element).removeAttr("data-full-size")
+  if (image.closest("a").length) return
+  const link = $("<a>").attr({
+    href: element.attribs.src,
+    target: "_blank",
+    rel: "noopener",
+  })
+  image.wrap(link)
+})
+---
+
+<div class="content" set:html={$.html()} />
+
+<style>
+  .content {
+    container-type: inline-size;
+  }
+
+  .content :global(.youtube) {
+    display: block;
+    width: 100cqw;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    margin: 1em calc(50% - 50cqw);
+  }
+
+  .content :global(:is(h2, h3, h4, .note)) {
+    max-width: 540px;
+    margin-inline: auto;
+  }
+
+  .content :global(li) {
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
+  .content :global(.note) {
+    padding: 1rem;
+    background: rgb(245 206 66 / 30%);
+  }
+
+  .content :global(:not(pre) > code) {
+    overflow-wrap: anywhere;
+  }
+
+  .content :global(img) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-inline: auto;
+  }
+
+  .content :global(a:has(> img:only-child)) {
+    display: block;
+  }
+</style>

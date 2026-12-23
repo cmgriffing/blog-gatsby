@@ -1,0 +1,118 @@
+---
+import { Image } from "astro:assets"
+import { render } from "astro:content"
+import Layout from "../layouts/Layout.astro"
+import Sidebar from "../components/Sidebar.astro"
+import { getPosts } from "../lib/posts"
+
+const posts = await getPosts()
+const recent = await Promise.all(
+  posts.slice(0, 5).map(async post => {
+    const { remarkPluginFrontmatter } = await render(post)
+    return { ...post.data, excerpt: remarkPluginFrontmatter.excerpt }
+  }),
+)
+---
+
+<Layout title="Home">
+  <ol>
+    {recent.map(({ title, slug, date, coverImage, excerpt }, index) => (
+      <li>
+        <a href={`/blog/${slug}`}>
+          <div class="thumbnail">
+            <Image
+              src={coverImage}
+              alt=""
+              width={184}
+              height={184}
+              densities={[1, 2]}
+              fit="cover"
+              priority={index === 0}
+            />
+          </div>
+          <div>
+            <h3>{title}</h3>
+            <time datetime={date}>published on {date}</time>
+            <p>{excerpt}</p>
+          </div>
+        </a>
+      </li>
+    ))}
+  </ol>
+  <Sidebar slot="sidebar" posts={posts.slice(5, 15)} />
+</Layout>
+
+<style>
+  ol {
+    list-style: none;
+    padding: 0;
+  }
+
+  li {
+    border-bottom: 1px solid var(--borderColor);
+  }
+
+  a {
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    color: var(--textColor);
+  }
+
+  .thumbnail {
+    flex: none;
+    margin: 0 auto;
+    border: 1px solid var(--borderColor);
+    padding: 8px;
+    border-radius: 4px;
+    background: rgb(0 0 0 / 10%);
+    box-shadow: 0 3px 5px rgb(0 0 0 / 20%);
+  }
+
+  img {
+    display: block;
+    border-radius: 4px;
+    object-fit: cover;
+    max-width: 100%;
+    height: auto;
+  }
+
+  h3 {
+    margin-bottom: 4px;
+  }
+
+  time {
+    color: var(--accentColor);
+  }
+
+  p {
+    max-width: 450px;
+  }
+
+  a:is(:hover, :focus-visible) {
+    background: rgb(0 0 0 / 2.5%);
+    color: var(--textColor);
+  }
+
+  a:is(:hover, :focus-visible) h3 {
+    color: var(--linkHoverColor);
+  }
+
+  @media (min-width: 600px) {
+    a {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .thumbnail {
+      margin: 0;
+    }
+  }
+
+  @media (min-width: 800px) {
+    .thumbnail {
+      padding-inline: 7px;
+    }
+  }
+</style>
