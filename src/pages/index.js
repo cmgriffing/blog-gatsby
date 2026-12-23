@@ -140,7 +140,7 @@ const IndexPage = ({ data }) => {
 
 export const query = graphql`
   query {
-    file(relativePath: { eq: "selfportrait.jpg" }) {
+    file(relativePath: { eq: "self-portrait.png" }) {
       childImageSharp {
         sqip(
           numberOfPrimitives: 120

@@ -19,7 +19,7 @@ const PostImage = styled(Img)`
       height: 250px !important;
       margin-left: calc((100vw - ${breakpoints[breakpoint]}) * -0.5 - 16px);
     }
-  `
+  `,
   )}
 `
 
@@ -52,8 +52,8 @@ export default function Template({
 }
 
 export const pageQuery = graphql`
-  query($slug: String!) {
-    file(relativePath: { eq: "selfportrait.jpg" }) {
+  query ($slug: String!) {
+    file(relativePath: { eq: "self-portrait.png" }) {
       childImageSharp {
         sqip(
           numberOfPrimitives: 42

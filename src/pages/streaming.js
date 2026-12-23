@@ -76,19 +76,21 @@ const ProjectsPage = ({ data }) => {
     setMonthlyViewTotal(
       monthlyMetrics.reduce((acc, metric) => {
         return acc + +metric.node.Live_Views
-      }, 0)
+      }, 0),
     )
 
     const totalUnique = monthlyMetrics.reduce((acc, metric) => {
       return acc + +metric.node.Unique_Viewers
-    }, 0);
+    }, 0)
 
-    console.log({totalUnique});
+    console.log({ totalUnique })
 
     setdailyUniqueViewTotal(
       monthlyMetrics.reduce((acc, metric) => {
         return acc + +metric.node.Unique_Viewers
-      }, 0) / monthlyMetrics.length / 30
+      }, 0) /
+        monthlyMetrics.length /
+        30,
     )
 
     setAverageViewers(
@@ -96,7 +98,7 @@ const ProjectsPage = ({ data }) => {
         monthlyMetrics.reduce((acc, metric) => {
           return acc + +metric.node.Average_Viewers
         }, 0) / monthlyMetrics.length
-      ).toFixed(2)
+      ).toFixed(2),
     )
   }, [monthlyMetrics])
 
@@ -240,7 +242,7 @@ const ProjectsPage = ({ data }) => {
 
 export const query = graphql`
   query {
-    file(relativePath: { eq: "selfportrait.jpg" }) {
+    file(relativePath: { eq: "self-portrait.png" }) {
       childImageSharp {
         sqip(
           numberOfPrimitives: 120
